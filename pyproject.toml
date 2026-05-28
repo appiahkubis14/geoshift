@@ -1,0 +1,159 @@
+[build-system]
+requires = ["setuptools>=68.0", "setuptools-scm>=8.0", "wheel"]
+build-backend = "setuptools.backends.legacy:build"
+
+[project]
+name = "geoshift"
+version = "1.0.0"
+description = "Universal geo-format converter: any vector ↔ PMTiles, any vector ↔ any vector"
+readme = "README.md"
+license = { file = "LICENSE" }
+authors = [
+  { name = "geoshift contributors", email = "dev@geoshift.io" },
+]
+keywords = [
+  "pmtiles", "vector-tiles", "tippecanoe", "geojson", "shapefile",
+  "geopackage", "kml", "gpx", "geoparquet", "flatgeobuf", "topojson",
+  "gis", "mapping", "tiles", "geodata", "format-conversion", "mvt",
+]
+classifiers = [
+  "Development Status :: 5 - Production/Stable",
+  "Environment :: Console",
+  "Intended Audience :: Developers",
+  "Intended Audience :: Science/Research",
+  "License :: OSI Approved :: MIT License",
+  "Operating System :: OS Independent",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.9",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Topic :: Scientific/Engineering :: GIS",
+  "Topic :: Software Development :: Libraries :: Python Modules",
+  "Typing :: Typed",
+]
+requires-python = ">=3.9"
+dependencies = [
+  "geopandas>=0.14.0",
+  "shapely>=2.0.0",
+  "pyproj>=3.6.0",
+  "click>=8.1.0",
+  "rich>=13.7.0",
+  "pydantic>=2.5.0",
+  "requests>=2.31.0",
+  "tqdm>=4.66.0",
+  "typing-extensions>=4.8.0; python_version < '3.11'",
+]
+
+[project.optional-dependencies]
+fiona = ["fiona>=1.9.0"]
+pyogrio = ["pyogrio>=0.7.0"]
+duckdb = ["duckdb>=0.9.0"]
+topojson = ["topojson>=1.5"]
+parquet = ["pyarrow>=13.0.0"]
+all = [
+  "fiona>=1.9.0",
+  "pyogrio>=0.7.0",
+  "duckdb>=0.9.0",
+  "topojson>=1.5",
+  "pyarrow>=13.0.0",
+]
+dev = [
+  "pytest>=7.4.0",
+  "pytest-cov>=4.1.0",
+  "pytest-mock>=3.12.0",
+  "pytest-xdist>=3.5.0",
+  "pytest-timeout>=2.2.0",
+  "black>=23.12.0",
+  "ruff>=0.1.9",
+  "mypy>=1.8.0",
+  "pre-commit>=3.6.0",
+  "build>=1.0.3",
+  "twine>=4.0.2",
+  "ipython>=8.20.0",
+]
+test = [
+  "pytest>=7.4.0",
+  "pytest-cov>=4.1.0",
+  "pytest-mock>=3.12.0",
+  "pytest-xdist>=3.5.0",
+  "pytest-timeout>=2.2.0",
+]
+docs = [
+  "mkdocs>=1.5.3",
+  "mkdocs-material>=9.5.0",
+  "mkdocstrings[python]>=0.24.0",
+  "mkdocs-autorefs>=0.5.0",
+]
+
+[project.scripts]
+geoshift = "geoshift.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/yourusername/geoshift"
+Documentation = "https://geoshift.readthedocs.io"
+Repository = "https://github.com/yourusername/geoshift"
+"Bug Tracker" = "https://github.com/yourusername/geoshift/issues"
+Changelog = "https://github.com/yourusername/geoshift/blob/main/CHANGELOG.md"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["geoshift*"]
+
+[tool.setuptools.package-data]
+geoshift = ["py.typed"]
+
+[tool.black]
+line-length = 100
+target-version = ["py39", "py310", "py311", "py312"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py39"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "N", "UP", "B", "C4", "SIM"]
+ignore = ["E501", "B904"]
+
+[tool.mypy]
+python_version = "3.9"
+strict = true
+warn_return_any = true
+warn_unused_configs = true
+ignore_missing_imports = true
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = [
+  "--cov=geoshift",
+  "--cov-report=term-missing",
+  "--cov-report=html:htmlcov",
+  "--cov-report=xml",
+  "--cov-fail-under=95",
+  "-v",
+  "--timeout=60",
+]
+markers = [
+  "integration: marks tests as integration tests (require tippecanoe)",
+  "slow: marks tests as slow (large datasets)",
+  "performance: marks tests as performance benchmarks",
+]
+filterwarnings = [
+  "ignore::DeprecationWarning:fiona",
+  "ignore::UserWarning:geopandas",
+]
+
+[tool.coverage.run]
+source = ["geoshift"]
+omit = ["*/tests/*", "*/__main__.py"]
+branch = true
+
+[tool.coverage.report]
+exclude_lines = [
+  "pragma: no cover",
+  "def __repr__",
+  "if TYPE_CHECKING:",
+  "raise NotImplementedError",
+  "if __name__ == .__main__.:",
+  "@abstractmethod",
+]

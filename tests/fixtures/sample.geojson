@@ -1,0 +1,184 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [-73.9857, 40.7484]
+      },
+      "properties": {
+        "id": 1,
+        "name": "Empire State Building",
+        "height": 443,
+        "type": "skyscraper",
+        "year_built": 1931,
+        "area": 257211
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [-74.0445, 40.6892]
+      },
+      "properties": {
+        "id": 2,
+        "name": "Statue of Liberty",
+        "height": 93,
+        "type": "monument",
+        "year_built": 1886,
+        "area": 12000
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[
+          [-73.9981, 40.7223],
+          [-73.9901, 40.7223],
+          [-73.9901, 40.7298],
+          [-73.9981, 40.7298],
+          [-73.9981, 40.7223]
+        ]]
+      },
+      "properties": {
+        "id": 3,
+        "name": "Lower East Side",
+        "type": "neighborhood",
+        "population": 72000,
+        "area": 450000
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[
+          [-73.9660, 40.7819],
+          [-73.9580, 40.7819],
+          [-73.9580, 40.7900],
+          [-73.9660, 40.7900],
+          [-73.9660, 40.7819]
+        ]]
+      },
+      "properties": {
+        "id": 4,
+        "name": "Central Park",
+        "type": "park",
+        "area": 3410000,
+        "year_built": 1858,
+        "population": 0
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [-74.0059, 40.7128],
+          [-73.9857, 40.7484],
+          [-73.9660, 40.7819]
+        ]
+      },
+      "properties": {
+        "id": 5,
+        "name": "Broadway",
+        "type": "road",
+        "length_km": 33.8,
+        "lanes": 4,
+        "area": 0
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [-73.9442, 40.6501]
+      },
+      "properties": {
+        "id": 6,
+        "name": "Prospect Park",
+        "type": "park",
+        "area": 2100000,
+        "year_built": 1867,
+        "population": 0
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[
+          [-74.0200, 40.6400],
+          [-74.0100, 40.6400],
+          [-74.0100, 40.6500],
+          [-74.0200, 40.6500],
+          [-74.0200, 40.6400]
+        ]]
+      },
+      "properties": {
+        "id": 7,
+        "name": "Bay Ridge",
+        "type": "neighborhood",
+        "population": 78000,
+        "area": 380000
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [-73.9800, 40.6500],
+          [-73.9700, 40.6600],
+          [-73.9600, 40.6700]
+        ]
+      },
+      "properties": {
+        "id": 8,
+        "name": "Atlantic Avenue",
+        "type": "road",
+        "length_km": 8.5,
+        "lanes": 6,
+        "area": 0
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [-73.8448, 40.7282]
+      },
+      "properties": {
+        "id": 9,
+        "name": "JFK Airport",
+        "type": "airport",
+        "area": 21000000,
+        "height": 0,
+        "year_built": 1948
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[
+          [-73.7949, 40.7282],
+          [-73.7849, 40.7282],
+          [-73.7849, 40.7382],
+          [-73.7949, 40.7382],
+          [-73.7949, 40.7282]
+        ]]
+      },
+      "properties": {
+        "id": 10,
+        "name": "Jamaica",
+        "type": "neighborhood",
+        "population": 213000,
+        "area": 1200000
+      }
+    }
+  ]
+}
